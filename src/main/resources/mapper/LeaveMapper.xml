@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.collegesecondhand_springboot.mapper.LeaveMapper">
+  <delete id="deleteLeaveBatchByGid" parameterType="Integer">
+    DELETE FROM `leave` WHERE Gid IN
+    <foreach item="Gids" collection="list" index="index" open="("
+      separator="," close=")">
+      #{Gids}
+    </foreach>
+  </delete>
+
+</mapper>
